@@ -1,12 +1,11 @@
-import Link from "next/link";
+import HalamanRegister from "../views/auth/register";
 
-const halamanRegister = () => {
+const TampilanRegister = () => {
     return (
-        <div>
-            <h1>Halaman Register</h1>
-            <Link href="/auth/login">Ke Halaman Login</Link>
-        </div>
+        <>
+            <HalamanRegister />
+        </>
     )
 }
 
-export default halamanRegister;
+export default TampilanRegister;

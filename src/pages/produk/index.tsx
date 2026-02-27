@@ -1,22 +1,13 @@
-import { useRouter } from "next/router"
-import { useEffect,useState } from "react"
+import ProductsHero from "../views/produk/hero";
+import Products from "../views/produk";
 
-const Products = () => {
-    const [isLogin, setIsLogin] = useState(false);
-    const {push} = useRouter();
-    useEffect(() => {
-        if (!isLogin) {
-            push("auth/login");
-        }
-    },[]);
+const ProductsPage = () => {
     return(
         <div>
-            Halaman Produk
-            <br /><br />
-            <button>Beli</button>
-            <button>Jual</button>
+            <ProductsHero />
+            <Products />
         </div>
     )
 }
 
-export default Products
+export default ProductsPage

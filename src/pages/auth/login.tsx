@@ -1,20 +1,11 @@
-import Link from "next/link"
-import { useRouter } from "next/router";
+import HalamanLogin from "../views/auth/login";
 
-const halamanLogin = () =>{
-    const {push} = useRouter();
-    const handlerLogin = () => {
-        push("/produk");
-    }
+const TampilanLogin = () => {
     return (
-        <div>
-            <h1>Halaman Login</h1>
-            <button onClick={handlerLogin}>Login</button><br />
-            <button onClick={() => push('/produk')}>Login</button><br />
-            <button onClick={() => handlerLogin()}>Login</button><br />
-            <Link href="/auth/register">Ke Halaman Register</Link>
-        </div>
+        <>
+            <HalamanLogin />
+        </>
     )
 }
 
-export default halamanLogin;
+export default TampilanLogin;
