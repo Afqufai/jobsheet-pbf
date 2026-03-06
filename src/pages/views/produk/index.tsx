@@ -1,24 +1,49 @@
-import { useRouter } from "next/router"
-import { useEffect,useState } from "react"
+import styles from "./produk.module.scss";
 
-const Products = () => {
-    /*
-    const [isLogin, setIsLogin] = useState(false);
-    const {push} = useRouter();
-    useEffect(() => {
-        if (!isLogin) {
-            push("auth/login");
-        }
-    },[]); */
-    return(
-        <div>
-            <h1 className="text-center text-blue 
-            p10 m-4 shadow-lg">Halaman Produk</h1>
-            <br /><br />
-            <button>Beli</button>
-            <button>Jual</button>
-        </div>
-    )
-}
+type ProductType = {
+  id: string;
+  name: string;
+  prize: number;
+  image: string;
+  category: string;
+};
 
-export default Products
+const TampilanProduk = ({ products }: { products: ProductType[] }) => {
+  return (
+    <div className={styles.produk}>
+      <h1 className={styles['produk__title']}>Daftar Produk</h1>
+      <div className={styles['produk__content']}>
+        {products.length > 0 ? (
+          <>
+            {products.map((product: ProductType) => (
+              <div key={product.id} className={styles['produk__content__item']}>
+                <div className={styles['produk__content__item__image']}>
+                  <img 
+                    src={product.image} 
+                    alt={product.name} 
+                    width={200} 
+                    style={{ objectFit: 'cover', width: '100%', height: '100%' }}
+                  />
+                </div>
+                <h4 className={styles['produk__content__item__name']}>{product.name}</h4>
+                <p className={styles['produk__content__item__category']}>{product.category}</p>
+                <p className={styles['produk__content__item__price']}>
+                  Rp {product.prize.toLocaleString()}
+                </p>
+              </div>
+            ))}
+          </>
+        ) : (
+          <div className={styles['produk__content__skeleton']}>
+            <div className={styles['produk__content__skeleton__image']}></div>
+            <div className={styles['produk__content__skeleton__name']}></div>
+            <div className={styles['produk__content__skeleton__category']}></div>
+            <div className={styles['produk__content__skeleton__prize']}></div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default TampilanProduk;

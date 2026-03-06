@@ -1,17 +1,13 @@
-import { useRouter } from "next/router";
+import TampilanProduk from "../views/produk";
+import useSWR from "swr";
 import { useEffect, useState } from "react";
+import fetcher from "../utils/swr/fetcher";
 
-type ProductType = {
-    id: string;
-    name: string;
-    prize: number;
-    size: string;
-    category: string
-}
-
+//const fetcher = (url: string) => fetch(url).then((res) => res.json)
 const kategori = () => {
     const [products, setProducts] = useState([]);
-
+    const { data, error, isLoading } = useSWR("/api/produk", fetcher);
+    /*
     const getProduct = () => {
         {
             fetch("/api/produk")
@@ -28,19 +24,11 @@ const kategori = () => {
     useEffect(() => {
         getProduct()
     }, []);
+    */
 
     return (
         <div>
-            <h1>Daftar Produk</h1>
-            {products.map((product: ProductType) => (
-                <div key={product.id}>
-                    <h2>{product.name}</h2>
-                    <p>Harga: {product.prize}</p>
-                    <p>Ukuran: {product.size}</p>
-                    <p>Kategori: {product.category}</p>
-                </div>
-            ))}
-            <button type="button" onClick={() => getProduct()}>Refresh</button>
+            <TampilanProduk products={isLoading ? [] : data.data}/>
         </div>
     );
 };
