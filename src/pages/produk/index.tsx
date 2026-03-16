@@ -1,7 +1,7 @@
-import TampilanProduk from "../views/produk";
+import TampilanProduk from "../../views/produk";
 import useSWR from "swr";
 import { useEffect, useState } from "react";
-import fetcher from "../utils/swr/fetcher";
+import fetcher from "../../utils/swr/fetcher";
 
 //const fetcher = (url: string) => fetch(url).then((res) => res.json)
 const kategori = () => {

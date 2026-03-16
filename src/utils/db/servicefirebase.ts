@@ -1,4 +1,4 @@
-import {getFirestore, collection, getDocs} from "firebase/firestore";
+import {getFirestore, collection, getDocs, getDoc, doc} from "firebase/firestore";
 import app from "./firebase";
 import { snapshot } from "node:test";
 
@@ -11,4 +11,10 @@ export async function retrieveProducts(collectionName: string){
         ...doc.data(),
     }))
     return data
+}
+
+export async function retrieveDataByID(collectionName: string, id: string){
+    const snapshot = await getDoc(doc(db, collectionName, id));
+    const data = snapshot.data();
+    return data;
 }
