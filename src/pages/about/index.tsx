@@ -1,5 +1,17 @@
-export default function About(){
-    return(
+//import { useEffect } from "react"
+//import { useRouter } from "next/router"
+
+export default function About() {
+    /*
+    const router = useRouter()
+    const isLogin = false;
+    useEffect(() => {
+        if (!isLogin) {
+            router.push('/auth/login')
+        }
+    })
+        */
+    return (
         <div>
             <head>
                 <title>
