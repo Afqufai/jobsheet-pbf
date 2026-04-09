@@ -1,10 +1,11 @@
+import { useSession } from "next-auth/react"
+
 const ProfileEditScreen = () => {
+    const {data}:any = useSession()
     return(
         <div>
-            User Setting Page
-            <br /><br />
-            Username: MrPro123 <br />
-            <input type="checkbox" checked disabled name="fish" id="" /> Fish Enabled
+            <h1>Halaman Profil</h1>
+            <p>Selamat Datang, {data?.user?.fullname}</p>
         </div>
     )
 }
