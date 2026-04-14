@@ -6,4 +6,4 @@ export function mainMiddleware(request: NextRequest){
     return NextResponse.next()
 }
 
-export default withAuth(mainMiddleware, ["/produk", "/about", "/profile"])
+export default withAuth(mainMiddleware, ["/produk", "/about", "/profile", "/admin", "/editor"])
