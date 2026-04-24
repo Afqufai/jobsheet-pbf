@@ -1,5 +1,6 @@
 import styles from "../../views/produk/produk.module.scss";
 import Link from "next/link";
+import Image from "next/image";
 
 type ProductType = {
   id: string;
@@ -19,7 +20,12 @@ const TampilanProduk = ({ products }: { products: ProductType[] }) => {
             {products.map((products: ProductType) => (
               <Link href={`/produk/${products.id}`} key={products.id} className={styles.produk__content__item}>
                 <div className={styles.produk__content__item__image}>
-                  <img src={products.image} alt={products.name} width={200} />
+                  <Image
+                    src={products.image}
+                    alt={products.name}
+                    width={200}
+                    height={200}
+                  />
                 </div>
                 <h4 className={styles.produk__content__item__name}>
                   {products.name}

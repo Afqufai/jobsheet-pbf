@@ -1,5 +1,6 @@
 //import { useEffect } from "react"
 //import { useRouter } from "next/router"
+import Image from "next/image"
 
 export default function About() {
     /*
@@ -26,7 +27,13 @@ export default function About() {
                 <p><b>Program Studi:</b> D4 Teknik Informatika</p>
             </div>
             <div>
-                <img src="/evilkey.png" alt="Limbo Key" />
+                {/*<img src="/evilkey.png" alt="Limbo Key" /> */}
+                <Image 
+                    src="/evilkey.png"
+                    alt="Limbo Key"
+                    width={200}
+                    height={200}
+                />
             </div>
         </div>
     )
