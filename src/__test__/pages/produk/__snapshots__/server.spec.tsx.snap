@@ -1,0 +1,21 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`HalamanProdukServer should match snapshot 1`] = `
+<div>
+  <div>
+    <h1>
+      Halaman Produk Server
+    </h1>
+    <div
+      data-testid="tampilan-produk-mock"
+    >
+      <div>
+        Server Product 1
+      </div>
+      <div>
+        Server Product 2
+      </div>
+    </div>
+  </div>
+</div>
+`;

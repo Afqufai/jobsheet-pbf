@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test": "jest --passWithNoTests -u",
+    "test:watch": "jest --watch",
+    "test:coverage": "npm run test -- --coverage"
   },
   "dependencies": {
     "@types/node": "25.3.0",
@@ -24,8 +27,14 @@
     "typescript": "5.9.3"
   },
   "devDependencies": {
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
     "@types/bcrypt": "^6.0.0",
+    "@types/jest": "^30.0.0",
+    "@types/mocha": "^10.0.10",
     "autoprefixer": "^10.4.27",
+    "jest": "^30.3.0",
+    "jest-environment-jsdom": "^30.3.0",
     "postcss": "^8.5.8",
     "sass": "^1.97.3",
     "tailwindcss": "^4.2.1"

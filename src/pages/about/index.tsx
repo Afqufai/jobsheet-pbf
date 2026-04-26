@@ -21,7 +21,7 @@ export default function About() {
                 <meta name="description" content="Profil Pribadi." />
             </head>
             <div>
-                <h1>About Me</h1>
+                <h1 data-testid="title">About Page</h1>
                 <p><b>Nama:</b> Afrizal Qurratul Faizin</p>
                 <p><b>NIM:</b> 2341720083</p>
                 <p><b>Program Studi:</b> D4 Teknik Informatika</p>

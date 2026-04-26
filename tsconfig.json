@@ -27,9 +27,11 @@
   "include": [
     "next-env.d.ts",
     "**/*.ts",
-    "**/*.tsx"
+    "**/*.tsx",
+    "src/__test__/**/*"
   ],
   "exclude": [
     "node_modules"
-  ]
+  ],
+  "types": ["jest", "mocha"]
 }

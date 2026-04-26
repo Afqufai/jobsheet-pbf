@@ -1,0 +1,18 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`HalamanAdmin should match snapshot 1`] = `
+<div>
+  <div>
+    <div
+      class="editor"
+    >
+      <h1>
+        Halaman Admin
+      </h1>
+      <p>
+        Untuk Halaman Editor Saja.
+      </p>
+    </div>
+  </div>
+</div>
+`;
