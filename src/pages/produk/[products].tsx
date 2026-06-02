@@ -14,10 +14,10 @@ const TampilanProduk = () => {
             <DetailProduk products={isLoading ? [] : data.data} />
         </div>
     )
-};
+}; 
 
 export default TampilanProduk; 
-
+*/
 // SSR
 const HalamanProduk = ({ products }: { products: ProductType }) => {
   return (
@@ -30,7 +30,7 @@ const HalamanProduk = ({ products }: { products: ProductType }) => {
 export default HalamanProduk;
 
 export async function getServerSideProps({ params }: { params: { products: string } }) {
-  const res = await fetch(`http://localhost:3000/api/produk/${params?.products}`);
+  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/produk/${params?.products}`);
   const response = await res.json();
 
   return {
@@ -38,9 +38,10 @@ export async function getServerSideProps({ params }: { params: { products: strin
       products: response.data || null, 
     },
   };
-} */
+}
 
 /// SSG - [PRODUCTS]
+/*
 const HalamanProduk = ({ products }: { products: ProductType }) => {
   return (
     <div>
@@ -74,4 +75,4 @@ export async function getStaticProps({ params }: { params: { products: string } 
       products: response.data,
     }
   };
-}
+} */

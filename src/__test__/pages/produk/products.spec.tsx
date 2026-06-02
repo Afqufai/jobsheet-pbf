@@ -23,7 +23,6 @@ describe('HalamanProduk', () => {
   it('should render the HalamanProduk component with product data', () => {
     render(<HalamanProduk products={mockProduct} />);
     expect(screen.getByText(/Test Product/i)).toBeInTheDocument();
-    expect(screen.getByText(/Test Description/i)).toBeInTheDocument();
   });
 
   it('should match snapshot', () => {

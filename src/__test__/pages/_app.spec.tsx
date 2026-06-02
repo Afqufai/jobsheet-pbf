@@ -12,20 +12,18 @@ global.fetch = jest.fn(() =>
   })
 ) as jest.Mock;
 
-// Mock the AppShell component - using relative path again
-jest.mock("../../components/layout/Appshell", () => {
-  return jest.fn(({ children }) => <div data-testid="mock-appshell">{children}</div>);
-});
+
+
+// Mock the AppShell component - using alias and explicitly mocking default export
+jest.mock("@/components/layout/Appshell", () => ({
+  default: jest.fn(({ children }) => <div data-testid="mock-appshell">Appshell Mock {children}</div>),
+}));
 
 // Mock SessionProvider
-jest.mock("next-auth/react", () => {
-  const actualModule = jest.requireActual("next-auth/react");
-  return {
-    ...actualModule,
-    SessionProvider: jest.fn(({ children }) => <div data-testid="mock-session-provider">{children}</div>),
-    useSession: jest.fn(() => ({ data: null, status: "unauthenticated" })),
-  };
-});
+jest.mock("next-auth/react", () => ({
+  SessionProvider: jest.fn(({ children }) => <div data-testid="mock-session-provider">{children}</div>),
+  useSession: jest.fn(() => ({ data: null, status: "unauthenticated" })),
+}));
 
 // Mock the Next.js Script component
 jest.mock("next/script", () => {
