@@ -80,9 +80,8 @@ const HalamanLogin = () => {
 
                     <div className={styles.login__form__item}>
                         <button onClick={() => signIn("google", { callbackUrl, redirect: false })}
-                            className={styles.login__form__item__button}
-                            disabled={isLoading}>
-                            {isLoading ? "Loading" : "Sign In with Google"}
+                            className={styles.login__form__item__button}>
+                            Sign in with Google
                         </button>
                     </div>
 
